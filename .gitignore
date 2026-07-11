@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.idea/
+.vscode/
+
+# Datasets are downloaded separately.
+data/*
+!data/README.md
+*.mat
+*.h5
+*.hdf5
+*.npz
+
+# Checkpoints and experiment artifacts.
+*.pt
+*.pth
+*.ckpt
+outputs/
+checkpoints/
+logs/
+runs/
+

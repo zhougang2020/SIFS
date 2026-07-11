@@ -1,0 +1,68 @@
+data:
+  name: jsonl_manifest
+  root: ./data/mirflickr25k
+  manifest: null
+  train_size: 5000
+  query_size: 2000
+  image_size: 224
+  max_text_length: 64
+  num_workers: 4
+  pin_memory: true
+
+model:
+  type: daph_bert
+  backbone: resnet50
+  bit: 64
+  hidden_dim: 4096
+  bert_model: bert-base-uncased
+  bert_local_files_only: false
+  checkpoint: null
+  checkpoint_strict: true
+
+training:
+  epochs: 30
+  batch_size: 128
+  learning_rate: 1.0e-4
+  weight_decay: 5.0e-4
+  seed: 2026
+  device: auto
+  output_dir: ./outputs/mirflickr25k_{bit}
+  evaluate_every: 1
+  map_at: null
+
+method:
+  num_frequency_groups: 16
+  augmentation_views: 4
+  mask_update_interval_epochs: 5
+  gating_margin: 0.5
+  gating_temperature: 0.2
+  score_epsilon: 1.0e-6
+  anchor_epsilon: 1.0e-8
+  anchor_chunk_size: 512
+  negative_chunk_size: 1024
+  image_epsilon: 0.03137254901960784
+  image_step_size: 0.00784313725490196
+  image_attack_steps: 7
+  text_epsilon: 0.05
+  text_step_size: 0.0125
+  text_attack_steps: 7
+  lambda_adversarial: 1.0
+  lambda_anchor: 1.0
+  lambda_frequency: 1.0
+  lambda_distillation: 1.0
+  lambda_quantization: 0.1
+
+augmentation:
+  crop_scale_min: 0.8
+  crop_scale_max: 1.0
+  horizontal_flip_probability: 0.5
+  color_jitter: 0.1
+  gaussian_blur_probability: 0.2
+  gaussian_blur_sigma_min: 0.1
+  gaussian_blur_sigma_max: 1.0
+
+daph:
+  alpha: 10.0
+  gamma: 10.0
+  independence_weight: 0.01
+  balance_weight: 0.01
